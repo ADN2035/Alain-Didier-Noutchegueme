@@ -5,6 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 const basePath = '/Alain-Didier-Noutchegueme/';
 
 const docs = {
+  onYEst: `${basePath}on_y_est_ia_maths.pdf`,
   lassitude: `${basePath}lassitude_magicien.pdf`,
   dictature: `${basePath}dictature_reel.pdf`,
   conjecture: `${basePath}conjecture_chatgpt.pdf`,
@@ -35,6 +36,38 @@ const docs = {
     </header>
 
     <div class="space-y-16">
+
+      <!-- Article 0 : On y est : l'IA est surhumaine en mathématiques -->
+      <article class="border border-zinc-200/60 rounded-[2rem] overflow-hidden shadow-sm bg-white/40">
+        <div class="p-6 md:p-8 bg-zinc-50/80 border-b border-zinc-200/60 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="text-[10px] font-mono text-zinc-500 uppercase tracking-widest bg-white border border-zinc-200 px-2 py-1 rounded-md">Essai (26 pages)</span>
+              <span class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest">Novembre 2026</span>
+            </div>
+            <h2 class="text-2xl font-medium text-zinc-900">On y est : l'IA est surhumaine en mathématiques</h2>
+            <p class="text-sm text-zinc-500 font-light mt-2 max-w-xl">Un essai sur l'espoir. Analyse technique, épistémologique et institutionnelle du passage à l'ère industrielle des preuves.</p>
+          </div>
+          
+          <a href={docs.onYEst} target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 transition-all shrink-0">
+            <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+            Ouvrir le PDF
+          </a>
+        </div>
+        
+        <div class="w-full h-[600px] md:h-[900px] bg-zinc-100 relative">
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-8 z-0">
+            <p class="text-zinc-500 font-light mb-4">Votre navigateur mobile empêche l'aperçu direct de ce document.</p>
+            <a href={docs.onYEst} class="text-blue-600 font-medium underline">Ouvrir le document</a>
+          </div>
+          <iframe 
+            src={`${docs.onYEst}#toolbar=0&view=FitH`}
+            loading="lazy"
+            class="w-full h-full relative z-10 border-0 bg-white" 
+            title="Aperçu : On y est : l'IA est surhumaine en mathématiques">
+          </iframe>
+        </div>
+      </article>
 
       <!-- Article 1 : La lassitude et le magicien -->
       <article class="border border-zinc-200/60 rounded-[2rem] overflow-hidden shadow-sm bg-white/40">
