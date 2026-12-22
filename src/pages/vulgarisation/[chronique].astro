@@ -2,11 +2,11 @@
 import { getImage } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Partage from '../../components/Partage.astro';
-import { adresseDe, chroniques, type Chronique } from '../../data/chroniques';
+import { adresseDe, chroniques, documents, type Chronique } from '../../data/chroniques';
 import { imagesDe } from '../../data/imagesChroniques';
 
 export function getStaticPaths() {
-  return chroniques.map((c) => ({ params: { chronique: c.adresse }, props: { c } }));
+  return [...chroniques, ...documents].map((c) => ({ params: { chronique: c.adresse }, props: { c } }));
 }
 const { c } = Astro.props as { c: Chronique };
 
@@ -15,10 +15,12 @@ const sources = imagesDe(c.fichier);
 const pages = await Promise.all(sources.map((src) => getImage({ src, width: 1400, format: 'webp', quality: 80 })));
 
 // L'image que montrent LinkedIn et Facebook : le haut de la première page
-const partage = await getImage({ src: sources[0], width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 82 });
+const partage = c.partage
+  ? `/Alain-Didier-Noutchegueme/${c.partage}`
+  : (await getImage({ src: sources[0], width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 82 })).src;
 ---
 
-<Layout title={`${c.titre} | Alain Didier Noutchegueme`} description={c.resume} image={partage.src} type="article">
+<Layout title={`${c.titre} | Alain Didier Noutchegueme`} description={c.resume} image={partage} type="article">
   <Fragment slot="head">
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -44,6 +46,7 @@ const partage = await getImage({ src: sources[0], width: 1200, height: 630, fit:
 
     <p class="mb-3 text-xs text-zinc-500">
       Touchez la page pour l'ouvrir en grand, ou <a href={pdf} download class="text-zinc-900 underline underline-offset-2 hover:text-blue-600">téléchargez le PDF</a>.
+      {c.complet && <>Le <a href={`/Alain-Didier-Noutchegueme/${c.complet}.pdf`} target="_blank" rel="noopener noreferrer" class="text-zinc-900 underline underline-offset-2 hover:text-blue-600">rapport complet</a> est aussi en ligne.</>}
     </p>
     <div class="space-y-4">
       {pages.map((page, n) => (

@@ -9,6 +9,10 @@ export interface Chronique {
   date: string;
   titre: string;
   resume: string;
+  /** Image de partage déjà prête, dans public/. Par défaut : le haut de la première page. */
+  partage?: string;
+  /** PDF complet dans public/, sans l'extension, quand celui-ci n'est qu'un extrait. */
+  complet?: string;
 }
 
 export const adresseDe = (c: Chronique) => `/Alain-Didier-Noutchegueme/vulgarisation/${c.adresse}/`;
@@ -93,5 +97,19 @@ export const chroniques: Chronique[] = [
     date: "28 Jan 2026",
     titre: "L'art de mettre le monde en équation",
     resume: "Un cadet me demandait s'il fallait une initiation pour traduire le monde en équations. On part d'une épargne de 10 000 FCFA par mois, et on arrive à l'équation de la chaleur.",
+  },
+];
+
+// Documents qui ont leur page à partager, sans figurer dans la liste des chroniques.
+export const documents: Chronique[] = [
+  {
+    fichier: "bilan_ia_2025_synthese",
+    adresse: "bilan-ia-2025",
+    genre: "Rapport (synthèse)",
+    date: "31 Déc 2025",
+    titre: "2025, Bilan d'une course folle à l'IA",
+    resume: "Ce que les modèles ont appris à faire en 2025, les effets sur l'emploi, la bulle, la guerre des puces, la facture en eau et en électricité, et la place de l'Afrique. Voici la synthèse et la table des matières du rapport.",
+    partage: "bilan_ia_2025_partage.jpg",
+    complet: "rapport_ia_2025",
   },
 ];
