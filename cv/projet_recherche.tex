@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{mathpazo}
+\else
+  \usepackage{mathpazo}
+  \usepackage{fontspec}
+  \setmainfont{texgyrepagella}[
+    Extension = .otf, UprightFont = *-regular, BoldFont = *-bold,
+    ItalicFont = *-italic, BoldItalicFont = *-bolditalic]
+\fi
+\usepackage[french]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Parcours et projet de recherche en géométrie spectrale},
+  pdfauthor={Alain Didier Noutchegueme}}
+
+\onehalfspacing
+\emergencystretch=2em
+
+\newtheorem{theoreme}{Théorème}
+\theoremstyle{definition}
+\newtheorem*{definition}{Définition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\B}{\mathbb{B}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\Long}{\operatorname{Longueur}}
+\newcommand{\Aire}{\operatorname{Aire}}
+\newcommand{\Vol}{\operatorname{Vol}}
+
+\title{\textbf{Parcours et projet de recherche\\ en géométrie spectrale}}
+\author{\textbf{Alain Didier Noutchegueme} \\ Docteur en mathématiques, Université de Montréal}
+\date{Décembre 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Parmi toutes les métriques que l'on peut mettre sur une surface, laquelle rend une valeur propre donnée la plus grande ? Ma thèse, soutenue à l'Université de Montréal le 19 octobre 2026, pose cette question pour deux problèmes de type Steklov. Quand une métrique optimale existe, elle vient d'une surface minimale. Je raconte ici comment je suis arrivé à ce sujet, puis j'énonce les résultats obtenus et ce qui reste ouvert.
+\end{abstract}
+
+\section{De Yaoundé à Montréal}
+
+Les mathématiques étaient présentes dans ma famille, et je me suis habitué très tôt à l'abstraction. J'y ai appris qu'en mathématiques, un énoncé ne tient que par sa démonstration.
+
+J'ai fait mon master à l'Université de Yaoundé~I, de 2017 à 2019. J'y ai étudié l'analyse réelle et complexe, la topologie et la théorie de la mesure, mais c'est l'analyse fonctionnelle qui m'a le plus occupé : les espaces de Banach et de Hilbert, les opérateurs linéaires, bornés ou non. C'est le langage dans lequel on écrit aujourd'hui les équations aux dérivées partielles.
+
+En 2019, je suis parti à Trieste, en Italie, pour le \textit{Postgraduate Diploma} du Centre international de physique théorique (ICTP). J'y ai appris la géométrie différentielle, l'analyse harmonique et les équations elliptiques. Mon mémoire, dirigé par Giovanni Bellettini et soutenu en août 2020, portait sur le problème de Plateau : on se donne une courbe fermée dans l'espace, et l'on cherche une surface d'aire minimale qui s'appuie sur elle. C'est ce que fait un film de savon quand on trempe un fil de fer dans l'eau savonneuse.
+
+J'ai commencé ensuite mon doctorat à l'Université de Montréal, sous la direction de Iosif Polterovich et de Mikhail Karpukhin. Le sujet était la géométrie spectrale. Les surfaces minimales de Trieste y sont revenues par un autre chemin, et c'est ce chemin que je décris dans la suite.
+
+\section{Ce que le spectre dit de la forme}
+
+Sur une variété riemannienne $(M,g)$, l'opérateur de base est le laplacien, noté $\Delta_g$. Dans l'espace euclidien $\R^n$, c'est la trace de la matrice hessienne :
+\[ \Delta = \sum_{i=1}^n \frac{\partial^2}{\partial x_i^2}. \]
+Prenons un domaine borné $\Omega \subset \R^n$. Le problème de Dirichlet consiste à trouver les nombres $\lambda$ pour lesquels il existe une fonction $u$ non nulle telle que $-\Delta u = \lambda u$ dans $\Omega$ et $u = 0$ sur $\partial\Omega$. Pour $n=2$, on peut penser à la membrane d'un tambour fixée sur son cadre : à une constante près, $\lambda$ est le carré d'une fréquence de vibration.
+
+En 1966, Mark Kac a demandé si l'on pouvait \og entendre la forme d'un tambour \fg{}, c'est-à-dire retrouver $\Omega$, à une isométrie près, à partir de la liste de ses valeurs propres~\cite{Kac}. Carolyn Gordon, David Webb et Scott Wolpert ont répondu non en 1992, avec deux domaines du plan qui ont des formes différentes et le même spectre~\cite{GWW}. Le spectre garde pourtant beaucoup d'informations. La loi de Weyl, par exemple, permet d'y lire l'aire de la membrane.
+
+Ma question va dans l'autre sens. Au lieu de partir du spectre pour retrouver la forme, je fixe une valeur propre et je cherche la géométrie qui la rend la plus grande. Il faut une contrainte, sinon la question n'a pas d'intérêt : il suffirait de rétrécir le tambour pour que toutes ses valeurs propres augmentent.
+
+\section{Les valeurs propres de transmission de Steklov}
+
+\subsection{Le problème}
+
+Dans le problème de Steklov classique, on travaille sur une variété à bord, et le paramètre spectral se trouve sur ce bord. On peut y voir un objet qui vibre et dont toute la masse serait concentrée sur le bord. La première partie de ma thèse étudie une variante sans bord : la surface est fermée, et la masse est posée sur une courbe tracée à l'intérieur.
+
+Soit $(M,g)$ une surface riemannienne fermée et connexe (une sphère ou un tore, par exemple), et soit $\Gamma \subset M$ une courbe fermée lisse, qui peut avoir plusieurs composantes. On cherche les nombres $\tau$ pour lesquels il existe une fonction $u$ non nulle, continue sur $M$, telle que
+\begin{align*}
+\Delta_g u &= 0 \quad \text{dans } M \setminus \Gamma, \\
+\partial_{n_1} u + \partial_{n_2} u &= \tau u \quad \text{sur } \Gamma.
+\end{align*}
+Ici, $n_1$ et $n_2$ sont les deux normales unitaires à $\Gamma$, de sens opposés, chacune sortante pour le côté de la courbe où l'on dérive. La fonction $u$ est donc harmonique partout, sauf sur $\Gamma$, où sa dérivée normale fait un saut proportionnel à la valeur de $u$. Les valeurs propres forment une suite discrète :
+\[ 0 = \tau_0 < \tau_1 \le \tau_2 \le \dots \to \infty. \]
+
+\subsection{Ce que l'on maximise}
+
+Si l'on agrandit la surface d'un facteur $c$, les valeurs propres sont divisées par $c$, et la longueur de $\Gamma$ est multipliée par $c$. Le produit ne change pas. C'est lui que l'on étudie :
+\[ \bar\tau_k(M,\Gamma,g) = \tau_k(M,\Gamma,g)\, \Long_g(\Gamma). \]
+On peut chercher sa borne supérieure de deux façons. La première, notée $T_k(M,\Gamma,[g])$, ne fait varier la métrique que dans une classe conforme $[g]$, c'est-à-dire parmi les métriques $h = e^{2\omega}g$, qui changent les longueurs sans changer les angles. La seconde, notée $T_k(M,\Gamma)$, laisse varier toutes les métriques lisses de $M$.
+
+\section{Des valeurs propres aux surfaces minimales}
+
+Nikolai Nadirashvili a montré en 1996 que les métriques critiques pour les valeurs propres du laplacien, à aire fixée, viennent de surfaces minimales dans des sphères~\cite{Nad}. Ailana Fraser et Richard Schoen ont ensuite trouvé la correspondance analogue pour le problème de Steklov : les surfaces minimales vivent cette fois dans une boule et rencontrent son bord à angle droit~\cite{FS11,FS16}. Avec Mikhail Karpukhin, nous avons établi la version de ce résultat pour les valeurs propres de transmission~\cite{KN}. Il a fallu introduire une nouvelle classe de surfaces.
+
+\begin{definition}
+Notons $\B^{n+1}$ la boule unité de $\R^{n+1}$. Une application $\Phi \colon (M,\Gamma,g) \to \B^{n+1}$ est une \emph{immersion minimale à courbe libre} (\textit{free curve minimal immersion}) si elle est conforme, harmonique dans $M \setminus \Gamma$, si elle envoie $\Gamma$ dans la sphère $\partial\B^{n+1}$, et si le vecteur $d\Phi(n_1) + d\Phi(n_2)$ est orthogonal à cette sphère le long de $\Gamma$.
+\end{definition}
+
+L'image de $\Phi$ est ainsi faite de morceaux de surfaces minimales, qui se rejoignent sur la sphère. Pris séparément, un morceau n'a pas à rencontrer la sphère à angle droit. Si l'on pense à deux films de savon attachés à la même courbe, chacun peut tirer de travers : il suffit que la somme des deux tractions soit perpendiculaire à la sphère.
+
+\begin{theoreme}[avec M. Karpukhin~\cite{KN}]
+Si la métrique $g$ est critique pour $\bar\tau_k$, alors il existe une immersion minimale à courbe libre $\Phi \colon (M,\Gamma,g) \to \B^{n+1}$ dont les composantes sont des fonctions propres associées à $\tau_k$, et $g$ est conforme à la métrique induite par $\Phi$.
+\end{theoreme}
+
+Dans l'autre sens, une immersion minimale à courbe libre $\Phi$ définit une métrique $g_\Phi$, conforme à la métrique induite, pour laquelle les composantes de $\Phi$ sont des fonctions propres de valeur propre $1$. Cette métrique est critique pour $\bar\tau_k$ dès que $\tau_{k-1} < \tau_k = 1$, autrement dit quand $1$ est bien la $k$-ième valeur propre et que la précédente est strictement plus petite.
+
+\subsection{Le cas de la sphère}
+
+Sans contrainte supplémentaire, le maximum n'est pas atteint : pour $k = 1$ et $k = 2$, aucune métrique lisse ne réalise $T_k(M,\Gamma)$. On pouvait donc craindre que le théorème précédent n'ait pas beaucoup d'exemples. Nous en avons trouvé une famille en imposant une symétrie.
+
+Prenons la sphère $\Sph^2$, et pour $\Gamma^{(N)}$ une collection de $N$ cercles parallèles. On ne garde que les métriques de révolution, celles qui sont invariantes par rotation autour de l'axe, et l'on note $T_1(N)$ la borne supérieure de $\bar\tau_1$ parmi elles.
+
+\begin{theoreme}[avec M. Karpukhin~\cite{KN}]
+Pour tout $N \ge 1$, il existe une métrique de révolution $g_N$ qui atteint $T_1(N)$. Elle est unique à un facteur conforme près, constant sur $\Gamma^{(N)}$. De plus,
+\[ T_1(N) = 2\,\Aire(\mathcal{C}_N), \]
+où $\mathcal{C}_N$ est l'unique surface minimale à courbe libre de révolution de $\B^3$ dont l'intersection avec la sphère a $N$ composantes. La suite $T_1(N)$ est strictement croissante et tend vers $8\pi$.
+\end{theoreme}
+
+La surface $\mathcal{C}_N$ se décrit bien : c'est une pile de $N-1$ morceaux de caténoïdes, fermée en haut et en bas par deux disques plats. L'existence et l'unicité de cet empilement, dit \og équilibré \fg{}, sont dues à Nikolaos Kapouleas et Jiahua Zou~\cite{KZ}. Pour $N=1$, il n'y a pas de caténoïde : les deux disques se superposent dans le plan de l'équateur, et $T_1(1) = 4\pi$. Pour $N=2$, un seul morceau de caténoïde relie les deux disques. Nous l'avons appelé le \og tambour critique \fg{}, et $T_1(2)$ vaut environ $1{,}56 \times 4\pi$. Quand $N$ augmente, l'aire de la pile tend vers $4\pi$, qui est l'aire de la sphère unité.
+
+La partie la plus difficile a été de montrer que le maximum est atteint. Une suite de métriques de plus en plus proches de l'optimum pourrait dégénérer, par exemple en perdant un cercle en route ; on retomberait alors sur le problème à $N-1$ cercles. L'inégalité stricte $T_1(N-1) < T_1(N)$ l'interdit.
+
+\section{En dimension supérieure : le $n$-caténoïde critique}
+
+La seconde partie de ma thèse revient au problème de Steklov classique, en dimension $n \ge 3$. Mikhail Karpukhin m'a proposé la question, et j'en ai tiré un article dont je suis le seul auteur~\cite{N}. Je l'ai travaillée sur le cylindre $\Omega = [-1,1] \times \Sph^{n-1}$, avec un poids $\rho > 0$ sur le bord :
+\[ \Delta_g u = 0 \quad \text{dans } \Omega, \qquad \partial_\nu u = \sigma \rho u \quad \text{sur } \partial\Omega. \]
+En dimension $2$, il suffisait de normaliser par la longueur du bord. À partir de la dimension $3$, il faut aussi tenir compte du volume intérieur, et l'on utilise la quantité introduite par Mikhail Karpukhin et Antoine Métras~\cite{KM} :
+\[ \bar\sigma_1(\Omega,g,\rho) = \sigma_1(\Omega,g,\rho) \left( \int_{\partial\Omega} \rho \, d\mathcal{H}_g \right) \Vol(\Omega,g)^{\frac{2-n}{n}}. \]
+Même normalisée ainsi, la valeur propre peut devenir aussi grande que l'on veut si l'on autorise des domaines quelconques. J'impose donc, là aussi, une symétrie.
+
+\begin{theoreme}[\cite{N}]
+Soit $n \ge 3$. Parmi les métriques et les poids invariants sous l'action de $O(n)$ sur le cylindre $[-1,1] \times \Sph^{n-1}$, la borne supérieure de $\bar\sigma_1$ est finie, et elle est atteinte. La métrique qui l'atteint est unique à homothétie et difféomorphisme près : c'est celle du $n$-caténoïde critique, une hypersurface minimale de la boule $\B^{n+1}$ qui rencontre son bord à angle droit.
+\end{theoreme}
+
+C'est l'analogue, en dimension supérieure, du caténoïde critique de Fraser et Schoen. L'idée de la preuve est de comparer le cylindre à la boule $\B^n$. Quand on étire le cylindre indéfiniment, $\bar\sigma_1$ ne dépasse pas, à la limite, la valeur de la boule ; quand on l'écrase, elle tend vers $0$. Or le $n$-caténoïde critique fait strictement mieux que la boule (d'environ 42~\% en dimension $3$). Le maximum se trouve donc quelque part entre les deux extrêmes, et la dernière étape montre que seul le $n$-caténoïde critique peut l'atteindre.
+
+\section{Ce qui reste ouvert}
+
+J'ai présenté une partie de ces travaux en février 2026 à l'Isaac Newton Institute, à Cambridge. La thèse est en accès libre~\cite{These}. Elle laisse au moins deux questions.
+
+La première concerne les surfaces. Aucune métrique lisse n'atteint $T_1(M,\Gamma)$. À l'intérieur d'une classe conforme, en revanche, nous nous attendons à ce que $T_1(M,\Gamma,[g])$ soit atteint dans beaucoup de cas. Les méthodes développées pour le laplacien devraient s'adapter. Il reste à le faire.
+
+La seconde concerne la dimension $n \ge 3$. Sans symétrie, je sais construire des domaines dont le bord a un nombre fixé de composantes et pour lesquels $\bar\sigma_1$ devient arbitrairement grande, mais leur topologie change en cours de route. Je conjecture que le phénomène persiste sur une variété à bord $\Omega$ fixée une fois pour toutes. Pour le démontrer, il faudrait faire la même chirurgie sur la métrique sans toucher à la topologie de $\Omega$, et c'est là que se trouve la difficulté.
+
+\begin{singlespace}
+\begin{thebibliography}{99}
+\NoAutoSpacing
+\setlength{\itemsep}{2pt}
+
+\bibitem{FS11} A. Fraser et R. Schoen, \textit{The first Steklov eigenvalue, conformal geometry, and minimal surfaces}, Advances in Mathematics 226 (2011), 4011--4030.
+
+\bibitem{FS16} A. Fraser et R. Schoen, \textit{Sharp eigenvalue bounds and minimal surfaces in the ball}, Inventiones Mathematicae 203 (2016), 823--890.
+
+\bibitem{GWW} C. Gordon, D. L. Webb et S. Wolpert, \textit{One cannot hear the shape of a drum}, Bulletin of the American Mathematical Society 27 (1992), 134--138.
+
+\bibitem{Kac} M. Kac, \textit{Can one hear the shape of a drum?}, The American Mathematical Monthly 73 (1966), 1--23.
+
+\bibitem{KM} M. Karpukhin et A. Métras, \textit{Laplace and Steklov extremal metrics via $n$-harmonic maps}, The Journal of Geometric Analysis 32 (2022), 154.
+
+\bibitem{KN} M. Karpukhin et A. D. Noutchegueme, \textit{Optimisation of Steklov transmission eigenvalues and minimal surfaces}, prépublication, 2025, \href{https://arxiv.org/abs/2509.24055}{arXiv:2509.24055}.
+
+\bibitem{KZ} N. Kapouleas et J. Zou, \textit{Free boundary minimal surfaces in the Euclidean three-ball close to the boundary}, prépublication, 2021, \href{https://arxiv.org/abs/2111.11308}{arXiv:2111.11308}.
+
+\bibitem{Nad} N. Nadirashvili, \textit{Berger's isoperimetric problem and minimal immersions of surfaces}, Geometric and Functional Analysis 6 (1996), 877--897.
+
+\bibitem{N} A. D. Noutchegueme, \textit{Maximal Steklov metrics on higher-dimensional cylinders and the critical $n$-catenoid}, prépublication, 2026, \href{https://arxiv.org/abs/2611.38302}{arXiv:2611.38302}.
+
+\bibitem{These} A. D. Noutchegueme, \textit{Optimisation des valeurs propres de type Steklov et surfaces minimales}, thèse de doctorat, Université de Montréal, 2026, \url{https://hdl.handle.net/1866/46952}.
+
+\end{thebibliography}
+\end{singlespace}
+
+\end{document}
