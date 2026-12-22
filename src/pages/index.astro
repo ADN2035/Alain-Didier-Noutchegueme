@@ -1,8 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { chroniques } from '../data/chroniques';
+
+const derniere = chroniques[0];
 ---
 
-<Layout title="Alain Didier Noutchegueme | Chercheur, Stratège IA, Écrivain">
+<Layout title="Alain Didier Noutchegueme | Consultant en IA, docteur en mathématiques">
   
   <main class="max-w-[1100px] mx-auto px-6 py-16 md:py-24">
     
@@ -11,11 +14,11 @@ import Layout from '../layouts/Layout.astro';
         Alain Didier Noutchegueme
       </h1>
       <div class="flex flex-wrap justify-center items-center gap-3 text-sm md:text-base font-mono text-zinc-500 uppercase tracking-widest">
-        <span>Chercheur</span>
+        <span>Consultant en IA</span>
         <span class="text-zinc-300">•</span>
-        <span>Stratège IA</span>
+        <span>Docteur en mathématiques</span>
         <span class="text-zinc-300">•</span>
-        <span>Écrivain</span>
+        <span>Chroniqueur</span>
       </div>
     </header>
 
@@ -26,25 +29,13 @@ import Layout from '../layouts/Layout.astro';
           
           <div class="relative group">
             <span class="absolute -left-[25px] md:-left-[33px] top-1.5 w-1.5 h-1.5 bg-zinc-300 rounded-full transition-colors group-hover:bg-blue-400"></span>
-            <h3 class="text-lg font-medium text-zinc-900 mb-2">PhD Candidate en Mathématiques</h3>
+            <h3 class="text-lg font-medium text-zinc-900 mb-2">Consultant indépendant en IA</h3>
             <p class="text-sm text-zinc-600 font-light leading-relaxed mb-3">
-              Géométrie spectrale. Recherche fondamentale sur la manière dont les formes influencent la physique.
-            </p>
-            <a href="/Alain-Didier-Noutchegueme/recherche/" class="inline-flex items-center text-xs font-medium text-zinc-400 hover:text-blue-600 transition-colors">
-              Travaux académiques 
-              <svg class="w-3 h-3 ml-1.5 transform translate-x-0 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-
-          <div class="relative group">
-            <span class="absolute -left-[25px] md:-left-[33px] top-1.5 w-1.5 h-1.5 bg-zinc-300 rounded-full transition-colors group-hover:bg-blue-400"></span>
-            <h3 class="text-lg font-medium text-zinc-900 mb-2">Intelligence Artificielle & Analyse Systémique</h3>
-            <p class="text-sm text-zinc-600 font-light leading-relaxed mb-3">
-              Conception d'architectures robustes. Audits algorithmiques pour institutions. Stratégie Kemetica.
+              Je m'adresse aux PME qui veulent construire un système d'IA, en évaluer un, ou former leurs employés. Je fais du machine learning depuis 2017 : je l'ai appris seul, à côté de mes études de mathématiques à Yaoundé. En 2026, j'ai audité un pilote statistique pour l'OCDE.
             </p>
             <div class="flex items-center gap-4 flex-wrap">
               <a href="/Alain-Didier-Noutchegueme/consultation/" class="inline-flex items-center text-xs font-medium text-zinc-400 hover:text-blue-600 transition-colors">
-                Explorer l'architecture 
+                Ce que je propose 
                 <svg class="w-3 h-3 ml-1.5 transform translate-x-0 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
               </a>
               <span class="text-zinc-300">•</span>
@@ -55,19 +46,55 @@ import Layout from '../layouts/Layout.astro';
             </div>
           </div>
 
+          <div class="relative group">
+            <span class="absolute -left-[25px] md:-left-[33px] top-1.5 w-1.5 h-1.5 bg-zinc-300 rounded-full transition-colors group-hover:bg-blue-400"></span>
+            <h3 class="text-lg font-medium text-zinc-900 mb-2">Chercheur en mathématiques</h3>
+            <p class="text-sm text-zinc-600 font-light leading-relaxed mb-3">
+              Je travaille en géométrie spectrale, où l'on cherche ce que les fréquences d'un objet révèlent de sa forme. Ma thèse de doctorat, soutenue en octobre 2026 à l'Université de Montréal, relie certaines de ces fréquences aux surfaces minimales, la famille des films de savon.
+            </p>
+            <a href="/Alain-Didier-Noutchegueme/recherche/" class="inline-flex items-center text-xs font-medium text-zinc-400 hover:text-blue-600 transition-colors">
+              Ma recherche 
+              <svg class="w-3 h-3 ml-1.5 transform translate-x-0 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div class="relative group">
+            <span class="absolute -left-[25px] md:-left-[33px] top-1.5 w-1.5 h-1.5 bg-zinc-300 rounded-full transition-colors group-hover:bg-blue-400"></span>
+            <h3 class="text-lg font-medium text-zinc-900 mb-2">Projets</h3>
+            <p class="text-sm text-zinc-600 font-light leading-relaxed mb-3">
+              Deux outils construits pour moi, puis ouverts à tous : Carnet, pour vider sa tête à la voix, et Nkap, pour savoir avant de dépenser.
+            </p>
+            <a href="/Alain-Didier-Noutchegueme/projets/" class="inline-flex items-center text-xs font-medium text-zinc-400 hover:text-blue-600 transition-colors">
+              Voir les deux outils 
+              <svg class="w-3 h-3 ml-1.5 transform translate-x-0 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div class="relative group">
+            <span class="absolute -left-[25px] md:-left-[33px] top-1.5 w-1.5 h-1.5 bg-zinc-300 rounded-full transition-colors group-hover:bg-blue-400"></span>
+            <h3 class="text-lg font-medium text-zinc-900 mb-2">Chroniques</h3>
+            <p class="text-sm text-zinc-600 font-light leading-relaxed mb-3">
+              La dernière, du {derniere.date.toLowerCase()} : « {derniere.titre} »
+            </p>
+            <a href="/Alain-Didier-Noutchegueme/vulgarisation/" class="inline-flex items-center text-xs font-medium text-zinc-400 hover:text-blue-600 transition-colors">
+              Lire les chroniques 
+              <svg class="w-3 h-3 ml-1.5 transform translate-x-0 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
         </div>
 
         <div class="mt-14 pl-6 md:pl-8">
           <a href="/Alain-Didier-Noutchegueme/manifeste/" class="inline-flex items-center text-sm font-medium text-zinc-900 hover:text-blue-600 transition-colors group">
-            <span class="border-b border-zinc-900 group-hover:border-blue-600 transition-colors pb-0.5">Ma vision du monde</span>
-            <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4-4m4-4H3" /></svg>
+            <span class="border-b border-zinc-900 group-hover:border-blue-600 transition-colors pb-0.5">Peut-on entendre la forme d'un tambour ?</span>
+            <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
           </a>
         </div>
       </div>
 
       <div class="w-full md:w-1/2">
         <div class="rounded-2xl overflow-hidden border border-zinc-200 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-zinc-100">
-          <img src="/Alain-Didier-Noutchegueme/alaindidier2.jpg" alt="Portrait de Alain Didier Noutchegueme, chercheur en géométrie spectrale" class="w-full h-auto object-cover" />
+          <img src="/Alain-Didier-Noutchegueme/alaindidier2.jpg" alt="Portrait d'Alain Didier Noutchegueme, chercheur en géométrie spectrale" class="w-full h-auto object-cover" />
         </div>
       </div>
 
@@ -76,8 +103,8 @@ import Layout from '../layouts/Layout.astro';
     <section class="mb-32">
       <div class="max-w-4xl mx-auto">
         <div class="flex items-center justify-between mb-8">
-          <h2 class="text-lg font-medium text-zinc-900">Intervention publique</h2>
-          <a href="/Alain-Didier-Noutchegueme/vulgarisation/" class="text-xs font-mono text-zinc-400 uppercase tracking-widest hover:text-zinc-900 transition-colors">Visionner l'archive</a>
+          <h2 class="text-lg font-medium text-zinc-900">Conférence : L'humain et les mathématiques</h2>
+          <a href="/Alain-Didier-Noutchegueme/vulgarisation/" class="text-xs font-mono text-zinc-400 uppercase tracking-widest hover:text-zinc-900 transition-colors">Lire mes chroniques</a>
         </div>
         
         <div class="w-full aspect-video rounded-2xl overflow-hidden border border-zinc-200/80 shadow-sm bg-zinc-50">
@@ -97,10 +124,10 @@ import Layout from '../layouts/Layout.astro';
       <div class="max-w-3xl mx-auto text-center">
         
         <h2 class="text-3xl font-medium text-zinc-900 tracking-tight mb-4">
-          Naviguer avec moi le monde incertain de l'IA
+          Ma lettre sur l'IA
         </h2>
         <p class="text-sm text-zinc-500 font-light leading-relaxed mb-10">
-          Mon approche est globale. Ce qui m'obsède, c'est de comprendre en profondeur comment bâtir des architectures robustes et évolutives.
+          J'y explique ce qui change en IA, et par quel mécanisme. Quand je ne sais pas, je le dis.
         </p>
         
         <form 
@@ -139,7 +166,7 @@ import Layout from '../layouts/Layout.astro';
           "name": "Qui est Alain Didier Noutchegueme ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Alain Didier Noutchegueme est un doctorant en mathématiques à l'Université de Montréal spécialisé en géométrie spectrale et stratège en intelligence artificielle."
+            "text": "Alain Didier Noutchegueme est consultant indépendant en intelligence artificielle et docteur en mathématiques de l'Université de Montréal, spécialisé en géométrie spectrale. Il aide les PME à construire et à évaluer des systèmes d'IA, et forme leurs employés."
           }
         },
         {
@@ -147,7 +174,7 @@ import Layout from '../layouts/Layout.astro';
           "name": "Quelles sont les thématiques de recherche d'Alain Didier Noutchegueme ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ses recherches portent principalement sur la géométrie spectrale, l'analyse géométrique, la théorie des valeurs propres de Steklov, ainsi que sur l'ingénierie des architectures d'intelligence artificielle robustes."
+            "text": "Ses recherches portent principalement sur la géométrie spectrale, l'analyse géométrique, les valeurs propres de Steklov et les surfaces minimales."
           }
         }
       ]

@@ -1,0 +1,82 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Alain Didier Noutchegueme | Projets"
+  description="Carnet, un carnet de notes à la voix pour vider sa tête, et Nkap, un budget qui répond avant l'achat."
+  image="/Alain-Didier-Noutchegueme/projets/carnet-accueil.jpg"
+>
+  
+  <main class="max-w-[900px] mx-auto px-6 py-24 md:py-32">
+    
+    <a href="/Alain-Didier-Noutchegueme/" class="group inline-flex items-center text-xs font-mono tracking-widest text-zinc-400 hover:text-zinc-900 mb-16 transition-colors uppercase">
+      <svg class="w-3 h-3 mr-2 opacity-50 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+      Retour à l'accueil
+    </a>
+
+    <header class="mb-20 max-w-[700px]">
+      <h1 class="text-4xl md:text-5xl font-medium text-zinc-900 tracking-tight leading-[1.1] mb-6">
+        Projets
+      </h1>
+      <p class="text-[1.1rem] text-zinc-600 leading-[1.8] font-light border-l-[1.5px] border-zinc-900 pl-6">
+        J'ai d'abord construit ces deux outils pour moi. Puis je me suis rendu compte qu'ils pouvaient servir à d'autres, et je les ai retravaillés dans ce sens : ils sont gratuits, sans compte à créer, et vos données restent chez vous.
+      </p>
+    </header>
+
+    <div class="space-y-28">
+
+      <article id="carnet" class="flex flex-col md:flex-row gap-10 md:gap-14 items-start scroll-mt-24">
+        <div class="w-full max-w-[260px] mx-auto md:mx-0 md:sticky md:top-28 shrink-0 rounded-[2rem] overflow-hidden border border-zinc-200 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-zinc-100">
+          <img src="/Alain-Didier-Noutchegueme/projets/carnet-accueil.jpg" alt="L'accueil de Carnet sur un téléphone : un micro et la phrase « Parlez, j'écris. »" width="692" height="1498" class="w-full h-auto block" />
+        </div>
+
+        <div class="flex-1">
+          <span class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block mb-3">Carnet de notes à la voix</span>
+          <h2 class="text-2xl md:text-3xl font-medium text-zinc-900 tracking-tight leading-snug mb-6">Carnet, pour vider sa tête sans rien perdre</h2>
+          <div class="space-y-5 text-zinc-600 leading-[1.8] font-light mb-8">
+            <p>Avec l'IA, on accède à plus de connaissances et on développe des compétences que l'on n'aurait pas eu le temps d'acquérir autrement. C'est magnifique, sauf que tout arrive en vrac, et qu'il y en a trop. Je me suis senti submergé. Et quand on a trop à faire, on finit par ne plus rien vouloir faire du tout.</p>
+            <p>Les applications de notes que je connaissais ne m'aidaient pas : il faut s'asseoir, ouvrir, taper, ranger, et c'est une discipline difficile à garder. Il y avait aussi le mode vocal de Gemini ou de Claude. Seulement, il répond. Quand une idée me vient en marchant, je ne veux pas lancer un travail, je veux la sortir de ma tête et savoir qu'elle est quelque part.</p>
+            <p>Dans Carnet, on touche le micro, on parle, et la note s'écrit avec sa date. Sur le téléphone, la transcription se fait dans l'appareil, donc la voix n'en sort pas. Il n'y a rien à trier sur le moment : si la note prolonge une ancienne, l'application le remarque et propose de les réunir. On m'a toujours dit de me concentrer sur une seule chose. Je m'intéresse à beaucoup de sujets à la fois, je sais que je ne suis pas le seul, et j'ai construit ce carnet pour ces gens-là.</p>
+            <p>Il m'a aussi donné un matériau. Une IA se nourrit de contexte, et je préfère qu'elle se nourrisse de ce qui sort de ma tête plutôt que de ce qu'elle est allée chercher elle-même. Claude et Gemini peuvent donc lire mes notes, si je les y autorise.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://adn2035.github.io/carnet/?demo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 transition-all">Essayer la démo</a>
+            <a href="https://github.com/ADN2035/carnet" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-white border border-zinc-200 text-zinc-900 text-sm font-medium hover:border-zinc-300 transition-all">Voir le code</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="nkap" class="flex flex-col md:flex-row gap-10 md:gap-14 items-start scroll-mt-24">
+        <div class="w-full max-w-[260px] mx-auto md:mx-0 md:sticky md:top-28 shrink-0 rounded-[2rem] overflow-hidden border border-zinc-200 shadow-[0_8px_30px_rgb(0,0,0,0.04)] bg-zinc-100">
+          <img src="/Alain-Didier-Noutchegueme/projets/nkap-verdict.jpg" alt="Nkap déconseille un restaurant à 90 $ et montre ce qu'il resterait dans le pot Plaisir" width="692" height="1498" class="w-full h-auto block" />
+        </div>
+
+        <div class="flex-1">
+          <span class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block mb-3">Budget personnel</span>
+          <h2 class="text-2xl md:text-3xl font-medium text-zinc-900 tracking-tight leading-snug mb-6">Nkap, pour savoir avant de dépenser</h2>
+          <div class="space-y-5 text-zinc-600 leading-[1.8] font-light mb-8">
+            <p>Pendant un temps, je suivais mes finances avec une revue chaque fin de semaine : je regardais mes dépenses, je voyais ce qu'il fallait ajuster. Puis l'habitude s'est perdue, comme beaucoup d'habitudes qui demandent de la discipline. Il pouvait m'arriver de me laisser emporter, et de commander alors que ce n'était pas nécessaire.</p>
+            <p>Le défaut de ma méthode, c'est qu'elle reposait entièrement sur ma discipline, et qu'elle regardait des dépenses déjà faites. Nkap (« argent » au Cameroun) intervient avant. Chaque revenu est réparti dans six pots. Devant un achat, on écrit ou on dicte « Je peux m'offrir un resto à 90 $ ? ». L'application regarde ce qui reste dans le bon pot, une fois retirées les charges à venir du mois, puis donne son avis et les chiffres qui vont avec. Elle sait aussi dire non.</p>
+            <p>Pour confier son argent à une application, il faut pouvoir s'y fier. Les montants sont calculés par des règles, sans IA. Le budget est chiffré sur l'appareil et y reste, sauf si vous choisissez de le synchroniser avec votre propre Google Drive. Un relevé bancaire est lu sur place. Seule la dictée dépend du navigateur, qui peut envoyer la voix à son propre service ; au clavier, la question ne se pose pas. L'application fonctionne hors connexion, en français et en anglais, et dans dix monnaies, dont le franc CFA.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://adn2035.github.io/nkap/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 transition-all">Essayer Nkap</a>
+            <a href="https://github.com/ADN2035/nkap" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-white border border-zinc-200 text-zinc-900 text-sm font-medium hover:border-zinc-300 transition-all">Voir le code</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <section class="mt-28 pt-12 border-t border-zinc-100 max-w-[700px]">
+      <p class="text-[1.1rem] text-zinc-600 leading-[1.8] font-light">
+        Quand je construis un outil, je cherche à enlever de la complexité, pour qu'une habitude ait une chance de tenir. Quand mes idées et mes dépenses sont à leur place, je suis plus serein, et il me reste de la tête pour créer.
+      </p>
+      <p class="text-[1.1rem] text-zinc-600 leading-[1.8] font-light mt-6">
+        Je propose aussi aux PME de construire leur système d'IA : <a href="/Alain-Didier-Noutchegueme/consultation/" class="text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors">voici comment je travaille</a>.
+      </p>
+    </section>
+
+  </main>
+</Layout>

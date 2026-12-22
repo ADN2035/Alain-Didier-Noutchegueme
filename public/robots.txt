@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /Alain-Didier-Noutchegueme/
+
+# Indiquer l'emplacement absolu du plan du site
+Sitemap: https://adn2035.github.io/Alain-Didier-Noutchegueme/sitemap-index.xml

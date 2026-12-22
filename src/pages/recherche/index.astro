@@ -2,7 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 ---
 
-<Layout title="Alain Didier Noutchegueme | Recherche">
+<Layout
+  title="Alain Didier Noutchegueme | Recherche"
+  description="Géométrie spectrale : quelle forme rend une fréquence la plus haute possible ? Ma thèse, mes prépublications et mes exposés."
+>
   
   <main class="max-w-[720px] mx-auto px-6 py-24 md:py-32">
     
@@ -24,29 +27,82 @@ import Layout from '../../layouts/Layout.astro';
         <a href="/Alain-Didier-Noutchegueme/projet_recherche.pdf" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center text-xs font-mono text-zinc-500 hover:text-blue-600 transition-colors bg-zinc-100/80 px-4 py-2 rounded-full border border-zinc-200">
           <svg class="w-4 h-4 mr-2 opacity-70 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
           <span class="uppercase tracking-widest font-medium">
-            Consulter la note détaillée du projet et parcours (PDF)
+            Projet de recherche et parcours (PDF, juin 2026)
           </span>
         </a>
       </div>
     </header>
 
+    <!-- SECTION : EXPLICATION POUR TOUS -->
+    <section class="mb-24 space-y-6 text-[1.05rem] text-zinc-600 leading-[1.8] font-light">
+      <p>Frappez un verre, une cloche ou une table : le son dépend de la forme de l'objet. La géométrie spectrale étudie ce lien. On y travaille sur des nombres associés aux fréquences, les valeurs propres (pour une membrane, le carré de la fréquence, à une constante près).</p>
+      <p>La question que je pose est la suivante : parmi toutes les formes possibles, laquelle rend une valeur propre donnée la plus grande ? Il faut une contrainte, sinon la question n'a pas d'intérêt. Un petit tambour sonne plus aigu qu'un grand tambour de même forme, et il suffirait donc de rétrécir pour gagner. On fixe une longueur, une aire ou un volume, puis on compare ce qui est comparable.</p>
+      <p>Mes travaux portent sur les valeurs propres de Steklov. Dans ce problème, toute la masse de l'objet se trouve sur son bord, ou le long d'une courbe tracée sur lui. Quand une forme optimale existe, elle est liée à une surface minimale, comme celle que prend un film de savon tendu sur un fil de fer. Une question de vibration devient ainsi une question de géométrie, et c'est ce passage que ma thèse établit pour les valeurs propres dites de transmission (le cas de la courbe).</p>
+    </section>
+
     <!-- SECTION : PUBLICATIONS / PRÉPUBLICATIONS -->
     <section class="mb-24 pt-12 border-t border-zinc-100">
-      <h2 class="text-xs font-mono font-bold text-zinc-400 tracking-[0.2em] uppercase mb-8">Prépublications & Articles</h2>
+      <h2 class="text-xs font-mono font-bold text-zinc-400 tracking-[0.2em] uppercase mb-8">Thèse & prépublications</h2>
       
       <div class="space-y-4">
+        <!-- Prépublication n-caténoïde -->
+        <div class="p-6 rounded-2xl bg-zinc-50/50 border border-zinc-200/50 hover:bg-zinc-50 transition-all group">
+          <div class="flex flex-col md:flex-row justify-between md:items-baseline gap-2 mb-3">
+            <h3 class="text-base font-medium text-zinc-900 group-hover:text-blue-600 transition-colors leading-snug">
+              <a href="https://arxiv.org/abs/2611.38302" target="_blank" rel="noopener noreferrer">
+                Maximal Steklov metrics on higher-dimensional cylinders and the critical n-catenoid
+              </a>
+            </h3>
+            <span class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest shrink-0">Nov 2026</span>
+          </div>
+          <p class="text-sm text-zinc-600 font-light mb-4">
+            Sur le cylindre de dimension n, parmi les métriques et les poids de bord à symétrie de révolution, la première valeur propre non nulle de Steklov, une fois normalisée, atteint son maximum sur le n-caténoïde critique et nulle part ailleurs (à changement d'échelle et difféomorphisme près).
+          </p>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center text-[10px] font-mono text-zinc-600 bg-white border border-zinc-200 px-3 py-1 rounded-full shadow-sm">
+              arXiv:2611.38302
+            </span>
+            <span class="inline-flex items-center text-[10px] font-mono text-zinc-500 px-2 py-1">
+              Prépublication
+            </span>
+          </div>
+        </div>
+
+        <!-- Thèse -->
+        <div class="p-6 rounded-2xl bg-zinc-50/50 border border-zinc-200/50 hover:bg-zinc-50 transition-all group">
+          <div class="flex flex-col md:flex-row justify-between md:items-baseline gap-2 mb-3">
+            <h3 class="text-base font-medium text-zinc-900 group-hover:text-blue-600 transition-colors leading-snug">
+              <a href="https://hdl.handle.net/1866/46952" target="_blank" rel="noopener noreferrer">
+                Optimisation des valeurs propres de type Steklov et surfaces minimales
+              </a>
+            </h3>
+            <span class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest shrink-0">Oct 2026</span>
+          </div>
+          <p class="text-sm text-zinc-600 font-light mb-4">
+            Thèse de doctorat, Université de Montréal, sous la direction de Iosif Polterovich et Mikhail Karpukhin. Soutenue le 19 octobre 2026.
+          </p>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center text-[10px] font-mono text-zinc-600 bg-white border border-zinc-200 px-3 py-1 rounded-full shadow-sm">
+              doi:10.71781/36489
+            </span>
+            <span class="inline-flex items-center text-[10px] font-mono text-zinc-500 px-2 py-1">
+              Texte intégral sur Papyrus
+            </span>
+          </div>
+        </div>
+
         <!-- Prépublication Karpukhin -->
         <div class="p-6 rounded-2xl bg-zinc-50/50 border border-zinc-200/50 hover:bg-zinc-50 transition-all group">
           <div class="flex flex-col md:flex-row justify-between md:items-baseline gap-2 mb-3">
             <h3 class="text-base font-medium text-zinc-900 group-hover:text-blue-600 transition-colors leading-snug">
               <a href="https://arxiv.org/abs/2509.24055" target="_blank" rel="noopener noreferrer">
-                Optimization of Steklov transmission eigenvalues and minimal surfaces
+                Optimisation of Steklov transmission eigenvalues and minimal surfaces
               </a>
             </h3>
             <span class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest shrink-0">2025</span>
           </div>
           <p class="text-sm text-zinc-600 font-light mb-4">
-            En collaboration avec M. Karpukhin.
+            Avec Mikhail Karpukhin. Les métriques critiques de ce problème correspondent à des morceaux de surfaces minimales dans une boule. Sans contrainte supplémentaire, il n'existe pas de métrique maximale lisse.
           </p>
           <div class="flex items-center gap-2">
             <span class="inline-flex items-center text-[10px] font-mono text-zinc-600 bg-white border border-zinc-200 px-3 py-1 rounded-full shadow-sm">
@@ -86,7 +142,7 @@ import Layout from '../../layouts/Layout.astro';
         </div>
 
         <div class="flex justify-between items-start">
-          <p class="text-sm text-zinc-600 font-light">Exposé : Shape Optimisation for Steklov transmission eigenvalues on surfaces.</p>
+          <p class="text-sm text-zinc-600 font-light">Exposé : Shape Optimisation for Steklov transmission eigenvalues on surfaces.</p>
           <span class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest ml-4 shrink-0">Fév 2026</span>
         </div>
       </div>
@@ -146,6 +202,12 @@ import Layout from '../../layouts/Layout.astro';
         </div>
 
       </div>
+    </section>
+
+    <section class="mt-24 pt-12 border-t border-zinc-100 max-w-[700px]">
+      <p class="text-[1.1rem] text-zinc-600 leading-[1.8] font-light">
+        Pour une première approche, lisez <a href="/Alain-Didier-Noutchegueme/manifeste/" class="text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors">Peut-on entendre la forme d'un tambour ?</a>, ou mes <a href="/Alain-Didier-Noutchegueme/vulgarisation/" class="text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors">chroniques</a>.
+      </p>
     </section>
 
   </main>

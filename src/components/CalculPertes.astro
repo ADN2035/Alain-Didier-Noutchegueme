@@ -1,0 +1,240 @@
+---
+import { avecIA, avecMessage, couleur, dollars, pendant, sansIA } from '../data/calcul';
+
+interface Props {
+  /** Lien « mailto: » avec son objet, auquel le calcul ajoute un message. */
+  mailto: string;
+}
+const { mailto } = Astro.props;
+
+const situations = [
+  {
+    id: 'sans',
+    choix: "Pas encore d'IA",
+    titre: 'Vous perdez',
+    reglages: [
+      { nom: 'employes', texte: 'Employés qui font des tâches répétitives', min: 1, max: 50, pas: 1, valeur: 5, unite: '' },
+      { nom: 'heures', texte: 'Heures que chacun y passe par semaine', min: 0.5, max: 20, pas: 0.5, valeur: 5, unite: 'h' },
+      { nom: 'cout', texte: "Coût d'une heure de travail, charges comprises", min: 18, max: 120, pas: 1, valeur: 30, unite: '$' },
+      { nom: 'mois', texte: "Depuis combien de mois vous dites-vous qu'il faudrait s'en occuper\u00a0?", min: 1, max: 36, pas: 1, valeur: 6, unite: 'mois' },
+    ],
+    resultat: sansIA(5, 5, 30, 6),
+  },
+  {
+    id: 'avec',
+    choix: "Nous utilisons déjà l'IA",
+    titre: "L'IA vous coûte vraiment",
+    reglages: [
+      { nom: 'employes', texte: "Employés qui utilisent l'IA", min: 1, max: 50, pas: 1, valeur: 5, unite: '' },
+      { nom: 'facture', texte: "Facture d'IA par mois (abonnements et tokens)", min: 0, max: 5000, pas: 50, valeur: 150, unite: '$' },
+      { nom: 'heures', texte: "Heures que chacun passe par semaine à vérifier et à corriger l'IA", min: 0, max: 15, pas: 0.5, valeur: 2, unite: 'h' },
+      { nom: 'cout', texte: "Coût d'une heure de travail, charges comprises", min: 18, max: 120, pas: 1, valeur: 30, unite: '$' },
+    ],
+    resultat: avecIA(5, 150, 2, 30),
+  },
+];
+const afficher = (v: number, unite: string) => `${new Intl.NumberFormat('fr-CA').format(v)}${unite ? `\u00a0${unite}` : ''}`;
+---
+
+<section data-calcul data-mailto={mailto} aria-label="Calculez ce que vous perdez" class="rounded-[2rem] overflow-hidden border border-zinc-200 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] text-base">
+  <div role="radiogroup" aria-label="Votre situation" class="grid grid-cols-2 border-b border-zinc-200">
+    {situations.map((s, i) => (
+      <label class="choix relative cursor-pointer px-4 py-4 text-center text-sm font-medium text-zinc-400 transition-colors hover:text-zinc-900">
+        <input type="radio" name="situation" value={s.id} checked={i === 0} class="sr-only" />
+        {s.choix}
+      </label>
+    ))}
+  </div>
+
+  {situations.map((s, i) => (
+    <div data-situation={s.id} hidden={i > 0} class="situation" style={`--perte: ${couleur(s.resultat.parMois)}`}>
+      <div class="order-2 md:order-1 p-6 md:p-8 grid gap-7 md:grid-cols-2 md:gap-x-10">
+        {s.reglages.map((r) => (
+          <div class="flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-4">
+              <label for={`${s.id}-${r.nom}`} class="text-sm text-zinc-600 leading-snug">{r.texte}</label>
+              <span data-valeur={r.nom} class="shrink-0 text-lg font-medium text-zinc-900 tabular-nums leading-none">{afficher(r.valeur, r.unite)}</span>
+            </div>
+            <input id={`${s.id}-${r.nom}`} type="range" data-reglage={r.nom} data-unite={r.unite} min={r.min} max={r.max} step={r.pas} value={r.valeur} aria-valuetext={afficher(r.valeur, r.unite)} autocomplete="off" class="curseur" />
+          </div>
+        ))}
+      </div>
+
+      {/* Sur téléphone, le montant passe au-dessus des réglages pour qu'on le voie bouger */}
+      <div class="perte order-1 md:order-2 p-6 md:px-8 md:pt-10 md:pb-2">
+        <p class="text-xl md:text-2xl font-medium text-white">{s.titre}</p>
+        <p class="sr-only" aria-live="polite" data-annonce>{dollars(s.resultat.parMois)} chaque mois</p>
+        <p class="montant tabular-nums" aria-hidden="true" data-principal data-montant={s.resultat.parMois}>{dollars(s.resultat.parMois)}</p>
+        <p class="text-xl md:text-2xl font-medium text-white" aria-hidden="true">chaque mois.</p>
+        {s.id === 'avec' && (
+          <div class="mt-6 flex h-4 rounded-full overflow-hidden bg-black/60" aria-hidden="true">
+            <div data-part class="bg-white" style={`width: ${100 * (s.resultat.partFacture ?? 0)}%`}></div>
+          </div>
+        )}
+      </div>
+
+      <div class="perte order-3 md:-mt-px p-6 md:px-8 md:pt-8 md:pb-8">
+        <p class="text-white">
+          <span data-choc class="block text-3xl md:text-4xl font-bold tracking-tight tabular-nums">{s.resultat.choc.valeur}</span>
+          <span class="block mt-1 text-base">{s.resultat.choc.texte}</span>
+        </p>
+        <dl data-lignes class="mt-6 pt-6 border-t border-white/20 space-y-2 text-sm">
+          {s.resultat.lignes.map((l) => (
+            <div class="flex gap-3"><dt class="shrink-0 font-medium text-white tabular-nums">{l.valeur}</dt><dd>{l.texte}</dd></div>
+          ))}
+        </dl>
+        <p class="mt-6 p-4 rounded-2xl bg-black/40 text-sm leading-relaxed" data-compteur-bloc hidden>
+          <span data-compteur class="text-xl font-bold text-white tabular-nums">{pendant(0, s.resultat.parMois)}</span>
+          partis pendant que vous lisiez cette page, au rythme d'une journée de travail.
+        </p>
+        <a data-courriel href={avecMessage(mailto, s.resultat.courriel)} class="inline-flex items-center mt-8 px-5 py-2.5 rounded-xl bg-white text-zinc-900 text-sm font-medium hover:bg-zinc-200 transition-all">M'écrire avec ces chiffres</a>
+        <p class="mt-6 text-xs leading-relaxed">
+          {s.id === 'sans'
+            ? <>Employés × heures × coût, sur 44 semaines de travail par an. Rien n'est enregistré, le calcul se fait dans votre navigateur.</>
+            : <>Ce total ne compte pas le temps que l'IA vous fait gagner. L'avez-vous mesuré&nbsp;? Dans une <a href="https://newsroom.workday.com/2026-01-14-New-Workday-Research-Companies-Are-Leaving-AI-Gains-on-the-Table" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-white">étude de Workday</a> (janvier 2026), près de quatre heures gagnées sur dix repartent en corrections. Rien n'est enregistré, le calcul se fait dans votre navigateur.</>}
+        </p>
+      </div>
+    </div>
+  ))}
+</section>
+
+<style>
+  .situation:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+  .perte {
+    background: var(--perte);
+    color: rgb(255 255 255 / 0.85);
+    transition: background-color 300ms;
+  }
+  .montant {
+    color: white;
+    font-size: clamp(2.5rem, 14.5vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .choix:has(:checked) {
+    color: #18181b;
+    box-shadow: inset 0 -2px 0 #18181b;
+  }
+  .choix:has(:focus-visible) {
+    outline: 2px solid #2563eb;
+    outline-offset: -4px;
+  }
+  .curseur {
+    width: 100%;
+    height: 1.75rem;
+    accent-color: #18181b;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+</style>
+
+<script>
+  import { avecIA, avecMessage, couleur, dollars, pendant, sansIA, type Resultat } from '../data/calcul';
+
+  const format = new Intl.NumberFormat('fr-CA');
+  const sansAnimation = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /** Fait défiler le montant affiché jusqu'à sa nouvelle valeur. */
+  const enCours = new WeakMap<HTMLElement, number>();
+  function defiler(el: HTMLElement, cible: number, duree: number) {
+    cancelAnimationFrame(enCours.get(el) ?? 0);
+    const depart = Number(el.dataset.montant);
+    const debut = performance.now();
+    const afficher = (n: number) => {
+      el.dataset.montant = String(n);
+      el.textContent = dollars(n);
+    };
+    if (sansAnimation.matches || depart === cible) return afficher(cible);
+    const pas = (t: number) => {
+      const x = Math.min(1, Math.max(0, (t - debut) / duree));
+      afficher(x === 1 ? cible : depart + (cible - depart) * (1 - (1 - x) ** 3));
+      if (x < 1) enCours.set(el, requestAnimationFrame(pas));
+    };
+    enCours.set(el, requestAnimationFrame(pas));
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-calcul]').forEach((calcul) => {
+    const panneaux = calcul.querySelectorAll<HTMLElement>('[data-situation]');
+
+    const parMois = new Map<HTMLElement, number>();
+    let secondes = 0;
+
+    function compter() {
+      parMois.forEach((perte, panneau) => {
+        panneau.querySelector('[data-compteur]')!.textContent = pendant(secondes, perte);
+      });
+    }
+
+    function calculer(panneau: HTMLElement) {
+      const v: Record<string, number> = {};
+      panneau.querySelectorAll<HTMLInputElement>('[data-reglage]').forEach((c) => {
+        const nom = c.dataset.reglage!;
+        v[nom] = c.valueAsNumber;
+        const texte = format.format(v[nom]) + (c.dataset.unite ? `\u00a0${c.dataset.unite}` : '');
+        panneau.querySelector(`[data-valeur="${nom}"]`)!.textContent = texte;
+        c.setAttribute('aria-valuetext', texte);
+      });
+      const r: Resultat = panneau.dataset.situation === 'sans'
+        ? sansIA(v.employes, v.heures, v.cout, v.mois)
+        : avecIA(v.employes, v.facture, v.heures, v.cout);
+
+      parMois.set(panneau, r.parMois);
+      panneau.style.setProperty('--perte', couleur(r.parMois));
+      defiler(panneau.querySelector<HTMLElement>('[data-principal]')!, r.parMois, 350);
+      panneau.querySelector('[data-annonce]')!.textContent = `${dollars(r.parMois)} chaque mois`;
+      panneau.querySelector('[data-choc]')!.textContent = r.choc.valeur;
+      const part = panneau.querySelector<HTMLElement>('[data-part]');
+      if (part) part.style.width = `${100 * (r.partFacture ?? 0)}%`;
+      panneau.querySelector('[data-lignes]')!.replaceChildren(...r.lignes.map((l) => {
+        const ligne = document.createElement('div');
+        ligne.className = 'flex gap-3';
+        const valeur = document.createElement('dt');
+        valeur.className = 'shrink-0 font-medium text-white tabular-nums';
+        valeur.textContent = l.valeur;
+        const texte = document.createElement('dd');
+        texte.textContent = l.texte;
+        ligne.append(valeur, texte);
+        return ligne;
+      }));
+      panneau.querySelector<HTMLAnchorElement>('[data-courriel]')!.href = avecMessage(calcul.dataset.mailto!, r.courriel);
+    }
+
+    panneaux.forEach((p) => {
+      p.addEventListener('input', () => calculer(p));
+      calculer(p);
+      p.querySelector<HTMLElement>('[data-compteur-bloc]')!.hidden = false;
+    });
+
+    // Le compteur ne tourne que si la page est vraiment à l'écran
+    setInterval(() => {
+      if (document.hidden) return;
+      secondes += 0.5;
+      compter();
+    }, 500);
+
+    // À l'arrivée sur le calcul, le montant monte depuis zéro
+    new IntersectionObserver((entrees, observateur) => {
+      if (!entrees.some((e) => e.isIntersecting)) return;
+      observateur.disconnect();
+      if (sansAnimation.matches) return;
+      panneaux.forEach((p) => {
+        const montant = p.querySelector<HTMLElement>('[data-principal]')!;
+        montant.dataset.montant = '0';
+        defiler(montant, parMois.get(p)!, 1400);
+      });
+    }, { threshold: 0.35 }).observe(calcul);
+
+    calcul.querySelectorAll<HTMLInputElement>('[name="situation"]').forEach((choix) => {
+      const montrer = () => {
+        if (choix.checked) panneaux.forEach((p) => { p.hidden = p.dataset.situation !== choix.value; });
+      };
+      choix.addEventListener('change', montrer);
+      montrer();
+    });
+  });
+</script>

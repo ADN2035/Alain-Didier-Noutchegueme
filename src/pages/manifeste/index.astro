@@ -2,7 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 ---
 
-<Layout title="Alain Didier Noutchegueme | Vision">
+<Layout
+  title="Alain Didier Noutchegueme | Vision"
+  description="Peut-on entendre la forme d'un tambour ? Une question de 1966, ma thèse de géométrie spectrale, et ce que je fais en intelligence artificielle."
+>
   
   <main class="max-w-[680px] mx-auto px-6 py-24 md:py-32">
     
@@ -13,14 +16,14 @@ import Layout from '../../layouts/Layout.astro';
 
     <header class="mb-16">
       <h1 class="text-4xl font-medium text-zinc-900 tracking-tight leading-[1.1]">
-        Une lecture géométrique du monde
+        Peut-on entendre la forme d'un tambour ?
       </h1>
     </header>
 
     <article class="space-y-8 text-[1.1rem] text-zinc-600 leading-[1.8] font-light">
       
       <p class="text-2xl text-zinc-900 font-normal tracking-tight mb-12 leading-snug">
-        Je suis Alain Didier Noutchegueme. Je suis mathématicien et concepteur de systèmes.
+        En 1966, le mathématicien Mark Kac a posé cette question, que l'on comprend sans avoir fait de mathématiques.
       </p>
       
       <div class="group relative w-full my-16 rounded-[2rem] overflow-hidden bg-zinc-100 border border-zinc-200/50 shadow-[0_8px_30px_rgb(0,0,0,0.02)] transition-all duration-700 ease-out hover:shadow-[0_20px_40px_rgb(0,0,0,0.06)] hover:border-zinc-300/50">
@@ -29,25 +32,29 @@ import Layout from '../../layouts/Layout.astro';
           alt="Alain Didier Noutchegueme" 
           class="w-full h-auto block transition-transform duration-1000 ease-out group-hover:scale-[1.03]" 
         />
-      </div>        
+      </div>
 
-      <p>Mon travail consiste à chercher les règles cachées derrière des phénomènes complexes car j'aime résoudre des problème complexes.</p>
+      <p>Un tambour que l'on frappe vibre à des fréquences bien précises, et ces fréquences dépendent de sa forme. Un grand tambour sonne plus grave qu'un petit, tout le monde l'a déjà remarqué. Kac demandait l'inverse : si je vous donne toutes les fréquences, sans vous laisser voir l'instrument, pouvez-vous me le dessiner ?</p>
 
-      <p>En géométrie spectrale, mon domaine de recherche fondamental, j'étudie comment la forme géométrique d'un objet détermine son comportement physique. L'analogie classique est celle d'un tambour : peut-on déduire la forme exacte de l'instrument en écoutant simplement le son qu'il produit ?</p>
-      
-      <p>Cette façon de modéliser les problèmes ne se limite pas aux équations sur un tableau. Elle constitue une grille de lecture très efficace pour décoder notre époque.</p>
+      <p>La réponse est venue en 1992, et c'est non. Carolyn Gordon, David Webb et Scott Wolpert ont construit deux tambours de formes différentes qui ont exactement les mêmes fréquences. Le son en dit pourtant long : à lui seul, il donne l'aire de la peau et la longueur de son bord.</p>
+
+      <p>Ces questions forment un domaine, la <a href="/Alain-Didier-Noutchegueme/recherche/" class="text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors">géométrie spectrale</a>, et j'y ai consacré ma thèse, soutenue à l'Université de Montréal le 19 octobre 2026. Mon tambour à moi est un peu étrange : une surface fermée, comme celle d'un ballon, dont toute la masse serait concentrée le long d'une courbe tracée dessus. À longueur de courbe fixée, quelle géométrie rend une note donnée la plus aiguë possible ? Quand cette géométrie existe, elle provient de morceaux de surfaces minimales, de la même famille que les films de savon (le lien n'a rien d'évident, et c'est bien pour cela qu'il y avait une thèse à écrire).</p>
+
+      <p>Mon autre terrain est l'intelligence artificielle. Je fais du machine learning depuis 2017 : je l'ai appris seul, à côté de mes études de mathématiques à Yaoundé. En 2026, la Direction des statistiques de l'OCDE m'a invité à auditer inlook.ai, un pilote qui applique des modèles de langage aux données officielles. J'y ai évalué la précision du système, mais aussi ses limites et sa gouvernance.</p>
+
+      <p>Les deux terrains se sont rejoints la même année, quand des systèmes d'IA ont commencé à égaler ou à dépasser les meilleurs chercheurs sur les mathématiques dont le résultat se vérifie automatiquement. J'en ai fait un essai de 26 pages, <a href="/Alain-Didier-Noutchegueme/on_y_est_ia_maths.pdf" target="_blank" rel="noopener noreferrer" class="text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors">On y est : l'IA est surhumaine en mathématiques</a>.</p>
+
+      <p>J'écris aussi pour ceux qui ne font pas de recherche. Un cadet que je mentore venait de regarder une conférence de Cédric Villani sur les chauves-souris, et il voulait savoir comment on traduit le monde en équations.</p>
       
       <div class="py-2 pl-6 border-l-[1.5px] border-zinc-900 my-10">
         <p class="text-zinc-900 font-medium">
-          Aujourd'hui, nous construisons des systèmes d'intelligence artificielle de plus en plus opaques. Pour naviguer dans cette incertitude, j'utilise exactement la même approche mathématique.
+          « Il faut passer par une initiation ? Suivre des cours avancés ? Arriver à ton niveau ? »
         </p>
       </div>
       
-      <p>Qu'il s'agisse de concevoir des algorithmes robustes pour des entreprises ou d'auditer les risques systémiques liés à l'IA pour des institutions, la logique reste identique. Il faut isoler le signal du bruit, comprendre les liens de cause à effet et anticiper les comportements à grande échelle.</p>
-      
-      <p>C'est le fil conducteur de mon parcours. Je déploie un seul modèle mental appliqué à différents environnements, de la recherche fondamentale à la stratégie technologique.</p>
-      
-      <p>La complexité de notre monde exige de traduire les idées pour construire des solutions claires. Ce site rassemble mes travaux. Sans artifice.</p>
+      <p>Je lui ai répondu, puis j'ai fait de ma réponse une chronique. Depuis janvier 2026, j'en publie une <a href="/Alain-Didier-Noutchegueme/vulgarisation/" class="text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors">presque chaque mois</a>.</p>
+
+      <p>Il y a aussi les rencontres. Depuis 2020, j'ai pris part à presque toutes les éditions du bootcamp de la Fondation Inspire, où l'on aide des participants à mieux apprendre. En décembre 2025, j'ai été l'organisateur principal de la <a href="https://dms.umontreal.ca/fr/ressources-et-services/journee-decouverte-des-mathematiques" target="_blank" rel="noopener noreferrer" class="text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors">Journée découverte des mathématiques</a> à l'Université de Montréal, où des jeunes venaient faire des maths en jouant.</p>
       
     </article>
 
@@ -57,18 +64,18 @@ import Layout from '../../layouts/Layout.astro';
         
         <a href="/Alain-Didier-Noutchegueme/recherche/" class="group block p-6 rounded-2xl transition-all duration-500 hover:bg-zinc-50 border border-transparent hover:border-zinc-200/60">
           <h3 class="text-sm font-semibold text-zinc-900 mb-2 flex items-center">
-            Fondamental
+            Recherche
             <svg class="w-4 h-4 ml-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
           </h3>
-          <p class="text-sm text-zinc-500 leading-relaxed font-light">Mathématiques pures et géométrie spectrale.</p>
+          <p class="text-sm text-zinc-500 leading-relaxed font-light">Ma thèse, mes articles et mes exposés en géométrie spectrale.</p>
         </a>
 
         <a href="/Alain-Didier-Noutchegueme/consultation/" class="group block p-6 rounded-2xl transition-all duration-500 hover:bg-zinc-50 border border-transparent hover:border-zinc-200/60">
           <h3 class="text-sm font-semibold text-zinc-900 mb-2 flex items-center">
-            Appliqué
+            Stratégie IA
             <svg class="w-4 h-4 ml-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
           </h3>
-          <p class="text-sm text-zinc-500 leading-relaxed font-light">Stratégie IA, audits et analyse systémique.</p>
+          <p class="text-sm text-zinc-500 leading-relaxed font-light">Construire un système d'IA, l'évaluer, former une équipe.</p>
         </a>
 
       </div>

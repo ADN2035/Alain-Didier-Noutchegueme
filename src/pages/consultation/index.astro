@@ -1,8 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import CalculPertes from '../../components/CalculPertes.astro';
+
+const contact = 'mailto:noutchdidier@gmail.com?subject=Consultation%20IA';
 ---
 
-<Layout title="Alain Didier Noutchegueme | Stratégie IA & Kemetica">
+<Layout
+  title="Alain Didier Noutchegueme | Stratégie IA"
+  description="Consultant indépendant en IA. Pour les PME qui veulent construire un système d'IA, en évaluer un, ou former leurs employés."
+>
   
   <main class="max-w-[720px] mx-auto px-6 py-24 md:py-32">
     
@@ -13,43 +19,81 @@ import Layout from '../../layouts/Layout.astro';
 
     <header class="mb-20">
       <div class="inline-flex items-center space-x-3 mb-8">
-        <span class="text-[11px] font-mono tracking-[0.25em] text-zinc-500 uppercase">Kemetica</span>
+        <span class="text-[11px] font-mono tracking-[0.25em] text-zinc-500 uppercase">Consultant indépendant</span>
       </div>
       <h1 class="text-4xl md:text-5xl font-medium text-zinc-900 tracking-tight leading-[1.1] mb-6">
-        Stratégie IA & Architecture
+        Stratégie IA
       </h1>
       <p class="text-[1.1rem] text-zinc-600 leading-[1.8] font-light border-l-[1.5px] border-zinc-900 pl-6">
-        Je conçois des agents autonomes sur mesure et j'audite les algorithmes des institutions. Sans jargon, sans artifice.
+        Je m'adresse aux PME qui veulent construire un système d'IA, en évaluer un, ou apprendre à leurs employés à s'en servir.
       </p>
+      <a href={contact} class="inline-flex items-center mt-8 px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-medium hover:bg-zinc-800 transition-all">M'écrire</a>
     </header>
 
     <article class="space-y-12 text-[1.1rem] text-zinc-600 leading-[1.8] font-light">
       
       <p>
-        Le monde de l'intelligence artificielle est saturé de bruit. La plupart des entreprises se contentent de coller un espace de discussion par-dessus un modèle public. Chez Kemetica, nous construisons les fondations.
+        Votre entreprise perd sans doute de l'argent aujourd'hui, et aucun rapport ne vous le signale. Prenez cinq employés qui passent chacun une heure par jour à recopier des factures, à chercher un document ou à réécrire le même courriel pour la dixième fois. Voici ce que cela coûte. Réglez les chiffres jusqu'à ce qu'ils ressemblent aux vôtres.
       </p>
 
-      <!-- Architecture et Agents -->
+      <CalculPertes mailto={contact} />
+
+      <p>
+        L'IA ne récupérera pas la totalité de cette somme (méfiez-vous de celui qui vous le promet). Mais tant que rien ne change, l'addition continue.
+      </p>
+
+      <p>
+        Reste à mettre l'IA au bon endroit. Avant de choisir un outil, je commence par une question : où ne faut-il pas mettre d'IA ? Dans Nkap, l'application de budget que j'ai construite, aucun montant n'est calculé par un modèle de langage. Un modèle peut se tromper dans une addition, et une addition fausse dans un budget, cela se paie (au sens propre). Les calculs passent donc par du code ordinaire et testé, et le modèle n'intervient que pour un second avis, si l'utilisateur le demande.
+      </p>
+
+      <p>
+        Je travaille chez vous. Je viens voir comment la tâche se fait aujourd'hui, avec les gens qui la font, puis j'installe le système dans votre entreprise.
+      </p>
+
+      <p>
+        Je fais de l'IA depuis 2017, cinq ans avant ChatGPT. J'étudiais les mathématiques à Yaoundé, et j'ai appris le machine learning seul, en dehors des cours. Je suis aussi <a href="/Alain-Didier-Noutchegueme/recherche/" class="text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors">chercheur</a>, docteur en mathématiques de l'Université de Montréal. Dans ce métier, on n'affirme rien sans l'avoir démontré, et je garde cette exigence devant un système d'IA.
+      </p>
+
       <div class="p-8 rounded-[2rem] bg-zinc-50/50 border border-zinc-200/50">
-        <h2 class="text-xl font-medium text-zinc-900 mb-4">Conception d'Agents Autonomes</h2>
+        <h2 class="text-xl font-medium text-zinc-900 mb-4">Construire un système d'IA</h2>
         <p class="mb-6">
-          Nous avons construit un agent pour le marché de l'emploi. Face au "Job apocalypse", les candidats paniquent et envoient leurs CV partout. Les plateformes traditionnelles ne font que filtrer les mots-clés et ratent l'unicité du candidat. Nous avons inversé le modèle en concevant cet agent pour le candidat. L'objectif est de créer un véritable "product-market fit" humain. L'algorithme part des compétences réelles et de la personnalité du candidat pour dénicher ces rôles rares (souvent cachés dans des PME), fait pour le candidat, et où il prendra vraiment plaisir à travailler. Ce n'est plus une recherche d'emploi, c'est la modélisation d'un alignement parfait.
+          J'ai construit un prototype pour la recherche d'emploi, du côté du candidat. Il lit ses CV, en tire un profil, puis parcourt le web à la recherche d'offres. Chaque offre passe ensuite devant un évaluateur à qui j'ai demandé d'être sévère : il donne une note sur 100 et dit franchement ce qui manque au candidat. À partir de 80, ce qui doit rester rare, un autre agent rédige un brouillon de lettre.
+        </p>
+        <p class="mb-6">
+          Le candidat garde le dernier mot. S'il trouve une note injuste, il la corrige en expliquant pourquoi, le système met son profil à jour, et les offres suivantes sont jugées avec cette correction. Remplacez les offres d'emploi par des appels d'offres ou des dossiers de fournisseurs, et le montage reste le même.
         </p>
         <div class="flex flex-wrap gap-2">
-          <span class="inline-flex items-center rounded-full bg-white border border-zinc-200 px-3 py-1 text-[10px] font-mono text-zinc-600 uppercase tracking-widest shadow-sm">Product-Market Fit Humain</span>
-          <span class="inline-flex items-center rounded-full bg-white border border-zinc-200 px-3 py-1 text-[10px] font-mono text-zinc-600 uppercase tracking-widest shadow-sm">Orchestration IA</span>
+          <span class="inline-flex items-center rounded-full bg-white border border-zinc-200 px-3 py-1 text-[10px] font-mono text-zinc-600 uppercase tracking-widest shadow-sm">Prototype</span>
+          <span class="inline-flex items-center rounded-full bg-white border border-zinc-200 px-3 py-1 text-[10px] font-mono text-zinc-600 uppercase tracking-widest shadow-sm">Plusieurs agents</span>
         </div>
       </div>
 
-      <!-- Audit et Macroéconomie -->
       <div class="p-8 rounded-[2rem] bg-zinc-50/50 border border-zinc-200/50">
-        <h2 class="text-xl font-medium text-zinc-900 mb-4">Audit Algorithmique & Stratégie</h2>
+        <h2 class="text-xl font-medium text-zinc-900 mb-4">Évaluer un système d'IA</h2>
         <p class="mb-6">
-          Lancer un système d'intelligence artificielle sans anticiper ses failles est dangereux. Mon travail consiste à ouvrir le capot pour traquer leurs failles avant qu'ils ne soient déployés à grande échelle. J'ai utilisé cette approche pour évaluer en 2026 la plateforme inlook.ai.
+          En 2026, la Direction des statistiques de l'OCDE m'a invité à auditer inlook.ai, un pilote qui applique des modèles de langage aux données officielles. J'ai examiné sa précision, ses limites et sa gouvernance.
+        </p>
+        <p class="mb-6">
+          En 2025, dans un projet d'IVADO avec la Banque Nationale, mon équipe a construit et comparé huit modèles de prévision. J'ai développé l'un d'eux, et c'est moi qui expliquais les résultats au représentant de la banque, qui n'était pas du métier. Le principe vaut aussi pour une PME : on compare plusieurs solutions sur les mêmes données avant d'en choisir une.
+        </p>
+        <p class="mb-6">
+          Dans une PME, la question se pose à une autre échelle. Quand le système donne une mauvaise réponse à un client, qui s'en aperçoit, et au bout de combien de temps ? Si personne ne sait répondre, il est trop tôt pour le déployer.
         </p>
         <div class="flex flex-wrap gap-2">
-          <span class="inline-flex items-center rounded-full bg-white border border-zinc-200 px-3 py-1 text-[10px] font-mono text-zinc-600 uppercase tracking-widest shadow-sm">Évaluation Institutionnelle</span>
-          <span class="inline-flex items-center rounded-full bg-white border border-zinc-200 px-3 py-1 text-[10px] font-mono text-zinc-600 uppercase tracking-widest shadow-sm">Analyse de risques</span>
+          <span class="inline-flex items-center rounded-full bg-white border border-zinc-200 px-3 py-1 text-[10px] font-mono text-zinc-600 uppercase tracking-widest shadow-sm">Audit</span>
+          <span class="inline-flex items-center rounded-full bg-white border border-zinc-200 px-3 py-1 text-[10px] font-mono text-zinc-600 uppercase tracking-widest shadow-sm">OCDE, 2026</span>
+          <span class="inline-flex items-center rounded-full bg-white border border-zinc-200 px-3 py-1 text-[10px] font-mono text-zinc-600 uppercase tracking-widest shadow-sm">IVADO, 2025</span>
+        </div>
+      </div>
+
+      <div class="p-8 rounded-[2rem] bg-zinc-50/50 border border-zinc-200/50">
+        <h2 class="text-xl font-medium text-zinc-900 mb-4">Former vos employés</h2>
+        <p class="mb-6">
+          J'ai enseigné les mathématiques à l'Université de Montréal pendant mon doctorat, et j'anime des ateliers sur l'IA avec la Fondation Inspire et Cap Campus. Avec une équipe, je pars des tâches qu'elle fait déjà (un courriel, un tableau, un compte rendu). On regarde ensemble ce que le modèle réussit, ce qu'il rate avec beaucoup d'assurance, et ce qu'il vaut mieux ne pas lui confier.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="inline-flex items-center rounded-full bg-white border border-zinc-200 px-3 py-1 text-[10px] font-mono text-zinc-600 uppercase tracking-widest shadow-sm">Ateliers</span>
+          <span class="inline-flex items-center rounded-full bg-white border border-zinc-200 px-3 py-1 text-[10px] font-mono text-zinc-600 uppercase tracking-widest shadow-sm">En équipe</span>
         </div>
       </div>
       
@@ -57,7 +101,7 @@ import Layout from '../../layouts/Layout.astro';
 
     <!-- ACTIONS DIRECTES -->
     <section class="mt-24 pt-12 border-t border-zinc-100">
-      <h2 class="text-xs font-mono font-bold text-zinc-400 tracking-[0.2em] uppercase mb-8">Ressources & Accès</h2>
+      <h2 class="text-xs font-mono font-bold text-zinc-400 tracking-[0.2em] uppercase mb-8">Lire ou m'écrire</h2>
       
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         
@@ -68,21 +112,21 @@ import Layout from '../../layouts/Layout.astro';
             <svg class="w-4 h-4 ml-2 opacity-70 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
           </h3>
           <p class="text-sm text-zinc-400 leading-relaxed font-light mb-4">
-            Bilan d'une course folle à l'IA. Un rapport indépendant de 100 pages pour purger le bruit médiatique.
+            L'année 2025 en 105 pages : ce que les modèles ont appris à faire, les effets sur l'emploi, la bulle, la géopolitique, et la place de l'Afrique.
           </p>
           <span class="text-[10px] font-mono tracking-widest text-zinc-500 uppercase">Télécharger le PDF</span>
         </a>
 
         <!-- Contact direct pour Audit -->
-        <a href="mailto:noutchdidier@gmail.com?subject=Demande de consultation - Audit et Architecture IA" class="group block p-8 rounded-2xl bg-white border border-zinc-200 transition-all duration-300 hover:border-zinc-300 hover:shadow-sm">
+        <a href={contact} class="group block p-8 rounded-2xl bg-white border border-zinc-200 transition-all duration-300 hover:border-zinc-300 hover:shadow-sm">
           <h3 class="text-lg font-medium text-zinc-900 mb-2 flex items-center">
-            Consultation IA
+            Parlons de votre projet
             <svg class="w-4 h-4 ml-2 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
           </h3>
           <p class="text-sm text-zinc-500 leading-relaxed font-light mb-4">
-            Me contacter directement pour la conception d'un agent autonome ou l'audit de vos algorithmes.
+            Dites-moi ce que fait votre entreprise, quelle tâche lui prend le plus de temps, et ce que vous voulez construire, évaluer ou enseigner.
           </p>
-          <span class="text-[10px] font-mono tracking-widest text-zinc-400 uppercase group-hover:text-blue-600 transition-colors">Contacter Kemetica</span>
+          <span class="text-[10px] font-mono tracking-widest text-zinc-400 uppercase group-hover:text-blue-600 transition-colors">Envoyer un courriel</span>
         </a>
 
       </div>

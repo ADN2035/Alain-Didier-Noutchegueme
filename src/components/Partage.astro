@@ -1,0 +1,56 @@
+---
+interface Props {
+  /** Chemin de la page à partager, préfixe du site compris. */
+  chemin: string;
+  titre: string;
+}
+const { chemin, titre } = Astro.props;
+const adresse = new URL(chemin, Astro.site).href;
+const u = encodeURIComponent(adresse);
+const t = encodeURIComponent(titre);
+
+const reseaux = [
+  { nom: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { nom: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { nom: 'WhatsApp', href: `https://wa.me/?text=${t}%20${u}` },
+  { nom: 'X', href: `https://twitter.com/intent/tweet?text=${t}&url=${u}` },
+];
+const bouton = 'px-3 py-2 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-900 hover:border-zinc-400 transition-colors';
+---
+
+<div data-partage data-adresse={adresse} data-titre={titre} class="flex flex-wrap items-center gap-2">
+  <span class="text-xs text-zinc-500 mr-1">Partager</span>
+  {reseaux.map((r) => (
+    <a href={r.href} target="_blank" rel="noopener noreferrer" class={bouton} aria-label={`Partager sur ${r.nom}`}>{r.nom}</a>
+  ))}
+  <button type="button" data-copier class={bouton} aria-live="polite" hidden>Copier le lien</button>
+  <button type="button" data-autres class={bouton} hidden>Autres…</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-partage]').forEach((partage) => {
+    const url = partage.dataset.adresse!;
+    const copier = partage.querySelector<HTMLButtonElement>('[data-copier]')!;
+    const autres = partage.querySelector<HTMLButtonElement>('[data-autres]')!;
+
+    if (navigator.clipboard) {
+      copier.hidden = false;
+      copier.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          copier.textContent = 'Lien copié';
+        } catch {
+          copier.textContent = 'Copie impossible';
+        }
+        setTimeout(() => { copier.textContent = 'Copier le lien'; }, 2000);
+      });
+    }
+    // Sur téléphone : le menu de partage du système, avec toutes les applications
+    if (navigator.share) {
+      autres.hidden = false;
+      autres.addEventListener('click', () => {
+        navigator.share({ title: partage.dataset.titre, url }).catch(() => {});
+      });
+    }
+  });
+</script>

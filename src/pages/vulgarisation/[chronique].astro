@@ -1,0 +1,70 @@
+---
+import { getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Partage from '../../components/Partage.astro';
+import { adresseDe, chroniques, type Chronique } from '../../data/chroniques';
+import { imagesDe } from '../../data/imagesChroniques';
+
+export function getStaticPaths() {
+  return chroniques.map((c) => ({ params: { chronique: c.adresse }, props: { c } }));
+}
+const { c } = Astro.props as { c: Chronique };
+
+const pdf = `/Alain-Didier-Noutchegueme/${c.fichier}.pdf`;
+const sources = imagesDe(c.fichier);
+const pages = await Promise.all(sources.map((src) => getImage({ src, width: 1400, format: 'webp', quality: 80 })));
+
+// L'image que montrent LinkedIn et Facebook : le haut de la première page
+const partage = await getImage({ src: sources[0], width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 82 });
+---
+
+<Layout title={`${c.titre} | Alain Didier Noutchegueme`} description={c.resume} image={partage.src} type="article">
+  <Fragment slot="head">
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </Fragment>
+
+  <main class="max-w-[900px] mx-auto px-6 py-24 md:py-32">
+
+    <a href="/Alain-Didier-Noutchegueme/vulgarisation/" class="group inline-flex items-center text-xs font-mono tracking-widest text-zinc-400 hover:text-zinc-900 mb-16 transition-colors uppercase">
+      <svg class="w-3 h-3 mr-2 opacity-50 group-hover:opacity-100 group-hover:-translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+      Toutes les chroniques
+    </a>
+
+    <header class="mb-10">
+      <div class="flex flex-wrap items-center gap-3 mb-5">
+        <span class="text-[10px] font-mono text-zinc-500 uppercase tracking-widest bg-white border border-zinc-200 px-2 py-1 rounded-md">{c.genre}</span>
+        <span class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest">{c.date}</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-medium text-zinc-900 tracking-tight leading-[1.15] mb-6">{c.titre}</h1>
+      <p class="text-[1.1rem] text-zinc-600 leading-[1.8] font-light mb-8">{c.resume}</p>
+      <Partage chemin={adresseDe(c)} titre={c.titre} />
+    </header>
+
+    <p class="mb-3 text-xs text-zinc-500">
+      Touchez la page pour l'ouvrir en grand, ou <a href={pdf} download class="text-zinc-900 underline underline-offset-2 hover:text-blue-600">téléchargez le PDF</a>.
+    </p>
+    <div class="space-y-4">
+      {pages.map((page, n) => (
+        <a href={`${pdf}#page=${n + 1}`} target="_blank" rel="noopener noreferrer" class="block rounded-2xl overflow-hidden border border-zinc-200 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] cursor-zoom-in">
+          <img
+            src={page.src}
+            alt={`${c.titre}, page ${n + 1} sur ${pages.length}. Le texte se trouve dans le PDF.`}
+            width={page.attributes.width}
+            height={page.attributes.height}
+            loading={n === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            class="w-full h-auto"
+          />
+        </a>
+      ))}
+    </div>
+
+    <footer class="mt-10 flex flex-wrap items-center justify-between gap-6">
+      <Partage chemin={adresseDe(c)} titre={c.titre} />
+      <a href="/Alain-Didier-Noutchegueme/vulgarisation/" class="text-sm font-medium text-zinc-900 border-b border-zinc-900 pb-0.5 hover:text-blue-600 hover:border-blue-600 transition-colors">Lire une autre chronique</a>
+    </footer>
+
+  </main>
+</Layout>

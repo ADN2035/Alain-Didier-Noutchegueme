@@ -1,4 +1,5 @@
 ---
+import { GUEYORDIM } from '../data/anciennes-adresses.mjs';
 interface Props {
   title?: string;
   description?: string;
@@ -7,8 +8,8 @@ interface Props {
   robots?: string;
 }
 
-const defaultTitle = "Alain Didier Noutchegueme | Penseur & Concepteur de Systèmes";
-const defaultDescription = "Extraire les structures sous-jacentes du chaos. Recherche en géométrie spectrale, stratégie d'intelligence artificielle et ingénierie de la cognition.";
+const defaultTitle = "Alain Didier Noutchegueme | Consultant en IA, docteur en mathématiques";
+const defaultDescription = "Consultant indépendant en IA pour les PME, docteur en mathématiques de l'Université de Montréal et chercheur en géométrie spectrale. J'écris aussi des chroniques sur les deux.";
 const defaultImage = "/Alain-Didier-Noutchegueme/alaindidier2.jpg";
 
 const { 
@@ -46,15 +47,11 @@ const resolvedImage = new URL(image, Astro.site || Astro.url);
       "alternateName": ["Alain Noutchegueme", "Didier Noutchegueme", "A. D. Noutchegueme"],
       "url": "https://adn2035.github.io/Alain-Didier-Noutchegueme/",
       "image": "https://adn2035.github.io/Alain-Didier-Noutchegueme/alaindidier2.jpg",
-      "jobTitle": ["PhD Candidate en Mathématiques", "Stratège IA"],
+      "jobTitle": ["Consultant indépendant en IA", "Docteur en mathématiques"],
       "worksFor": [
         {
           "@type": "Organization",
           "name": "Université de Montréal"
-        },
-        {
-          "@type": "Organization",
-          "name": "Kemetica"
         }
       ],
       "alumniOf": {
@@ -63,7 +60,7 @@ const resolvedImage = new URL(image, Astro.site || Astro.url);
       },
       "knowsAbout": ["Géométrie Spectrale", "Analyse Géométrique", "Intelligence Artificielle", "Stratégie Algorithmique"],
       "sameAs": [
-        "https://www.linkedin.com/in/alain-didier-noutchegueme",
+        "https://www.linkedin.com/in/noutchegueme-alain-didier-maths-phd-447025170/",
         "https://www.dms.umontreal.ca/fr/repertoire-departement/etudiants-cycles-superieurs/portrait/noutcheguea",
         "https://scholar.google.ca/citations?user=NhBBSBIAAAAJ&hl=en&oi=sra",
         "https://www.ictp.it/news/finding-answers-big-questions",
@@ -112,14 +109,14 @@ const resolvedImage = new URL(image, Astro.site || Astro.url);
         <a href="/Alain-Didier-Noutchegueme/" class="font-mono font-bold text-zinc-900 tracking-[0.2em] text-xs shrink-0">A.D.N.</a>
         
         <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs uppercase tracking-wider font-mono text-zinc-600">
+          <a href="/Alain-Didier-Noutchegueme/consultation/" class="hover:text-zinc-900 transition-colors">Stratégie IA</a>
           <a href="/Alain-Didier-Noutchegueme/manifeste/" class="hover:text-zinc-900 transition-colors">Vision</a>
           <a href="/Alain-Didier-Noutchegueme/recherche/" class="hover:text-zinc-900 transition-colors">Recherche</a>
-          <a href="/Alain-Didier-Noutchegueme/consultation/" class="hover:text-zinc-900 transition-colors">Stratégie IA</a>
-          <!-- Modification de l'onglet : Routage et texte mis à jour -->
-          <a href="/Alain-Didier-Noutchegueme/vulgarisation/" class="hover:text-zinc-900 transition-colors">Vulgarisation</a>
+          <a href="/Alain-Didier-Noutchegueme/projets/" class="hover:text-zinc-900 transition-colors">Projets</a>
+          <a href="/Alain-Didier-Noutchegueme/vulgarisation/" class="hover:text-zinc-900 transition-colors">Chroniques</a>
         </nav>
         
-        <a href="/Alain-Didier-Noutchegueme/cv.pdf" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block text-xs font-mono uppercase tracking-widest bg-zinc-900 text-white px-3 py-1.5 rounded hover:bg-zinc-800 transition-colors shrink-0">CV</a>
+        <a href="/Alain-Didier-Noutchegueme/cv_ia.pdf" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-block text-xs font-mono uppercase tracking-widest bg-zinc-900 text-white px-3 py-1.5 rounded hover:bg-zinc-800 transition-colors shrink-0">CV</a>
       </div>
     </header>
 
@@ -127,9 +124,17 @@ const resolvedImage = new URL(image, Astro.site || Astro.url);
       <slot />
     </div>
 
-    <footer class="py-12 text-center text-xs text-zinc-400 border-t border-zinc-200/60 font-mono mt-auto">
+    <footer class="py-12 px-6 text-center text-xs text-zinc-400 border-t border-zinc-200/60 font-mono mt-auto">
+      <p class="mb-6 flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-sm text-zinc-600">
+        <a href="mailto:noutchdidier@gmail.com" class="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 transition-colors">M'écrire</a>
+        <a href="https://www.linkedin.com/in/noutchegueme-alain-didier-maths-phd-447025170/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 transition-colors">LinkedIn</a>
+      </p>
       <p>© {new Date().getFullYear()} Alain Didier Noutchegueme (Alain Noutchegueme). Tous droits réservés.</p>
-      <p class="mt-1">Recherche fondamentale à l'Université de Montréal • Stratégie IA chez Kemetica</p>
+      <p class="mt-1">Consultant indépendant en IA • Docteur en mathématiques, Université de Montréal</p>
+      <p class="mt-4 flex justify-center gap-x-6">
+        <a href={GUEYORDIM} target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 transition-colors">Mon blog, Guèyordim</a>
+        <a href="/Alain-Didier-Noutchegueme/cv_ia.pdf" target="_blank" rel="noopener noreferrer" class="sm:hidden hover:text-zinc-900 transition-colors">CV</a>
+      </p>
     </footer>
 
   </body>
