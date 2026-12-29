@@ -103,6 +103,16 @@ export const chroniques: Chronique[] = [
 // Documents qui ont leur page à partager, sans figurer dans la liste des chroniques.
 export const documents: Chronique[] = [
   {
+    fichier: "ia_2026_synthese",
+    adresse: "ia-2026-ere-des-agents",
+    genre: "Livre blanc (synthèse)",
+    date: "Décembre 2026",
+    titre: "IA : 2026, l'ère des agents",
+    resume: "L'année 2026 racontée de janvier à décembre, sans aucune prédiction. Produire ne coûte presque plus rien, vérifier coûte toujours autant : on suit ce fil dans le code, les mathématiques, l'emploi, la Bourse, les États, l'école et en Afrique. Voici la table des matières et la synthèse du livre.",
+    partage: "ia_2026_partage.jpg",
+    complet: "livre_blanc_ia_2026",
+  },
+  {
     fichier: "bilan_ia_2025_synthese",
     adresse: "bilan-ia-2025",
     genre: "Rapport (synthèse)",

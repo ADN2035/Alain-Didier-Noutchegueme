@@ -46,7 +46,7 @@ const partage = c.partage
 
     <p class="mb-3 text-xs text-zinc-500">
       Touchez la page pour l'ouvrir en grand, ou <a href={pdf} download class="text-zinc-900 underline underline-offset-2 hover:text-blue-600">téléchargez le PDF</a>.
-      {c.complet && <>Le <a href={`/Alain-Didier-Noutchegueme/${c.complet}.pdf`} target="_blank" rel="noopener noreferrer" class="text-zinc-900 underline underline-offset-2 hover:text-blue-600">rapport complet</a> est aussi en ligne.</>}
+      {c.complet && <>Le <a href={`/Alain-Didier-Noutchegueme/${c.complet}.pdf`} target="_blank" rel="noopener noreferrer" class="text-zinc-900 underline underline-offset-2 hover:text-blue-600">{c.genre.startsWith('Livre') ? 'livre complet' : 'rapport complet'}</a> est aussi en ligne.</>}
     </p>
     <div class="space-y-4">
       {pages.map((page, n) => (
