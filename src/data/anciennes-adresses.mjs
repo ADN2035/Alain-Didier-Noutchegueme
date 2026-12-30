@@ -1,6 +1,6 @@
 // Le blog, les ebooks et la page Éducation ont déménagé sur Guèyordim le 22 décembre 2026.
 // Les anciennes adresses y conduisent, pour les liens déjà partagés.
-export const GUEYORDIM = 'https://adn2035.github.io/gueyordim/';
+export const GUEYORDIM = 'https://gueyordim.com/';
 
 const articles = {
   '/blog/blog/89': '2021/07/08/89/',

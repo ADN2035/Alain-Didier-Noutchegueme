@@ -20,7 +20,7 @@ Il faut Node.js 22.12 ou plus.
 ## Où se trouvent les choses
 
 - `src/pages/` : les pages. Chaque fichier devient une adresse du site.
-- `src/data/anciennes-adresses.mjs` : les adresses du blog, qui a déménagé sur [Guèyordim](https://adn2035.github.io/gueyordim/).
+- `src/data/anciennes-adresses.mjs` : les adresses du blog, qui a déménagé sur [Guèyordim](https://gueyordim.com/).
 - `src/data/chroniques.ts` : la liste des chroniques.
 - `src/layouts/Layout.astro` : le menu, le pied de page et les métadonnées.
 - `public/` : les PDF et les images.
